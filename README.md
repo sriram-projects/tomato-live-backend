@@ -2,6 +2,8 @@
 
 Order dispatch, live tracking, payment webhook, and grounded AI support backend built with **FastAPI**, **SQLAlchemy (PostgreSQL / SQLite fallback)**, and **Redis (with in-memory fallback)**.
 
+**Swagger / OpenAPI Docs:** https://tomato-live-backend-axn3.onrender.com/docs
+
 ## Features
 
 - **M1 Auth & Roles**: JWT auth (`customer`, `restaurant`, `rider`, `admin`) and uniform error envelope `{"error": {"code": "...", "message": "..."}}`.
