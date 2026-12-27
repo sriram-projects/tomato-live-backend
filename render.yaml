@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: tomato-live-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tomato-live-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: tomato-live-redis
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_SECRET
+        value: whsec_aiopen_r2_test
+      - key: ENABLE_EVAL_HOOKS
+        value: "false"
+
+  - type: redis
+    name: tomato-live-redis
+    plan: free
+    ipAllowList: []
+
+databases:
+  - name: tomato-live-db
+    plan: free
